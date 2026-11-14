@@ -74,7 +74,7 @@ class NavbarWidget extends StatelessWidget {
       if (_floatingActionButton != null && i == (navbarIconsDestination.length / 2).floor()) {
         navbarIcons.add(_floatingActionButton);
       }
-      navbarIcons.add(navbarIconsDestination[i]);
+      navbarIcons.add(Expanded(child: navbarIconsDestination[i]));
     }
 
     return navbarIcons;
