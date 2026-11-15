@@ -537,7 +537,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
           }
         }
 
-        callbackMsgLocale = decodedData['message_locale'];
+        callbackMsgLocale = decodedData['message_locale'] ?? "";
         if (decodedData['status'] == "CARD_DETECTED") {
           setState(() => isIdCardDetected = true);
           memberIdCardController.text = data['cardId'];
