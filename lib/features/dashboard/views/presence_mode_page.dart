@@ -858,10 +858,10 @@ class _PresenceModePageState extends ConsumerState<PresenceModePage> {
             print("No Bluetooth device connected. Cannot send data.");
           }
         } else if (decodedData['status'] == "MEMBER_SUCCESS_MANUAL_ATTENDANCE") {
-          callbackMsgLocale = decodedData['message_locale'];
+          callbackMsgLocale = decodedData['message_locale'] ?? "";
           manualAttendanceStatus = ManualAttendanceStatus.success;
         } else if (decodedData['status'] == "MEMBER_FAILED_MANUAL_ATTENDANCE") {
-          callbackMsgLocale = decodedData['message_locale'];
+          callbackMsgLocale = decodedData['message_locale'] ?? "";
           manualAttendanceStatus = ManualAttendanceStatus.failed;
         } else if (decodedData['status'] == "TIMEOUT_NO_DATA") {
           Toastification().show(
