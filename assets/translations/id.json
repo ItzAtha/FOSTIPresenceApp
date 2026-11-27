@@ -211,6 +211,12 @@
     "no": "Tidak"
   },
 
+  "attendance_mode": {
+    "participant": "Peserta",
+    "committee": "Panitia",
+    "bphi": "BPHI"
+  },
+
   "alert_card": {
     "no_bluetooth": {
       "title": "Tidak ada Perangkat Bluetooth",
@@ -224,7 +230,7 @@
       "title": "Kartu Tidak Terdeteksi",
       "description": {
         "on_register": "Kartu Identitas Anggota tidak terdeteksi. Silakan sentuh Kartu Identitas Anggota ke sensor RFID untuk mendeteksinya di sini.",
-        "on_attendance": "Tidak ada Anggota yang menghadiri acara aktif. Silakan sentuh ID Kartu Anggota ke sensor RFID untuk hadir dan menunjukkan data di sini."
+        "on_attendance": "Tidak ada {attendanceMode} yang menghadiri acara aktif. Silakan sentuh ID Kartu {attendanceMode} ke sensor RFID untuk hadir dan menunjukkan data di sini."
       }
     }
   },
@@ -384,9 +390,9 @@
   "attendance_page": {
     "title": "Kehadiran Anggota",
     "mode_options": {
-      "as_participant": "Kehadiran sebagai Peserta",
-      "as_committee": "Kehadiran sebagai Komite",
-      "as_bphi": "Kehadiran sebagai BPHI",
+      "as_participant": "Kehadiran sebagai @:attendance_mode.participant",
+      "as_committee": "Kehadiran sebagai @:attendance_mode.committee",
+      "as_bphi": "Kehadiran sebagai @:attendance_mode.bphi",
       "manual": "Kehadiran Manual"
     },
 
