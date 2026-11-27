@@ -211,6 +211,12 @@
     "no": "No"
   },
 
+  "attendance_mode": {
+    "participant": "Participant",
+    "committee": "Committee",
+    "bphi": "BPHI"
+  },
+
   "alert_card": {
     "no_bluetooth": {
       "title": "No Bluetooth Device",
@@ -224,7 +230,7 @@
       "title": "No Card Detected",
       "description": {
         "on_register": "There no Member ID Card detected. Please tap the Member ID Card to RFID sensor to detect it in here.",
-        "on_attendance": "No Member attend the active event. Please tap the Member Card Id to RFID sensor to attend and show data in here."
+        "on_attendance": "No {attendanceMode} attend the active event. Please tap Card Id  of {attendanceMode} to RFID sensor to attend and show data in here."
       }
     }
   },
@@ -384,9 +390,9 @@
   "attendance_page": {
     "title": "Member Attendance",
     "mode_options": {
-      "as_participant": "Attendance as Participant",
-      "as_committee": "Attendance as Committee",
-      "as_bphi": "Attendance as BPHI",
+      "as_participant": "Attendance as @:attendance_mode.participant",
+      "as_committee": "Attendance as @:attendance_mode.committee",
+      "as_bphi": "Attendance as @:attendance_mode.bphi",
       "manual": "Manual Attendance"
     },
 
