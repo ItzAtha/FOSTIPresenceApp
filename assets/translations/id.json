@@ -399,6 +399,7 @@
     "mode_page": {
       "title": "Profil Anggota",
 
+      "attendance_mode_field": "Mode Kehadiran",
       "card_id_field": "ID Kartu Anggota",
       "name_field": "Nama Anggota",
       "nim_field": {
