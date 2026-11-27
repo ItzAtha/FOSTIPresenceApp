@@ -56,6 +56,7 @@ class _PresenceModePageState extends ConsumerState<PresenceModePage> {
   late BleService bleService;
 
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+  final TextEditingController memberAttendanceModeController = TextEditingController();
   final TextEditingController memberIdCardController = TextEditingController();
   final TextEditingController memberNameController = TextEditingController();
   final TextEditingController memberNIMController = TextEditingController();
@@ -430,6 +431,8 @@ class _PresenceModePageState extends ConsumerState<PresenceModePage> {
   }
 
   Widget showMemberProfile() {
+    memberAttendanceModeController.text = "attendance_mode.${widget._attendanceMode.toLowerCase()}".tr(context: context);
+
     return Center(
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(AppSizes.p16),
@@ -472,6 +475,20 @@ class _PresenceModePageState extends ConsumerState<PresenceModePage> {
               ),
             ),
             const SizedBox(height: 32.0),
+            TextField(
+              readOnly: true,
+              controller: memberAttendanceModeController,
+              decoration: InputDecoration(
+                labelText: LocaleKeys.attendance_page_mode_page_attendance_mode_field.tr(context: context),
+                prefixIcon: const SizedBox(
+                  width: 48,
+                  height: 48,
+                  child: Center(child: FaIcon(FontAwesomeIcons.idCard)),
+                ),
+                contentPadding: const EdgeInsets.symmetric(horizontal: AppSizes.p16),
+              ),
+            ),
+            const SizedBox(height: 16.0),
             TextField(
               readOnly: true,
               controller: memberIdCardController,
