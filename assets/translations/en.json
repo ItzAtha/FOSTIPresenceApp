@@ -399,6 +399,7 @@
     "mode_page": {
       "title": "Member Profile",
 
+      "attendance_mode_field": "Attendance Mode",
       "card_id_field": "Member Card ID",
       "name_field": "Member Name",
       "nim_field": {
