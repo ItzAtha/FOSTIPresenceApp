@@ -2,12 +2,12 @@ import 'dart:async';
 
 import 'package:adaptive_theme/adaptive_theme.dart';
 import 'package:attendance_management/core/app_constants.dart';
+import 'package:attendance_management/features/dashboard/models/member_filter.dart';
 import 'package:attendance_management/shared/models/member_model.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:toastification/toastification.dart';
@@ -16,20 +16,6 @@ import '../../../core/translations/locale_keys.g.dart';
 import '../../../core/utils/connectivity_utils.dart';
 import '../../../shared/provider/members_notifier.dart';
 import '../widgets/member_card_widget.dart';
-
-part 'members_page.freezed.dart';
-
-@freezed
-abstract class FilterIndexSelection with _$FilterIndexSelection {
-  const factory FilterIndexSelection({int? divisionIndex, int? generationIndex}) =
-      _FilterIndexSelection;
-}
-
-@freezed
-abstract class MemberFilterQuery with _$MemberFilterQuery {
-  const factory MemberFilterQuery({String? divisionName, String? generationName}) =
-      _MemberFilterQuery;
-}
 
 class MemberPage extends ConsumerStatefulWidget {
   const MemberPage({super.key});
