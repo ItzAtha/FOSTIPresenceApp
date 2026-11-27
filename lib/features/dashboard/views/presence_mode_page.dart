@@ -476,7 +476,7 @@ class _PresenceModePageState extends ConsumerState<PresenceModePage> {
               readOnly: true,
               controller: memberIdCardController,
               decoration: InputDecoration(
-                labelText: LocaleKeys.attendance_page_mode_page_title.tr(context: context),
+                labelText: LocaleKeys.attendance_page_mode_page_card_id_field.tr(context: context),
                 prefixIcon: const SizedBox(
                   width: 48,
                   height: 48,
