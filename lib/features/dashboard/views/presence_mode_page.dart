@@ -390,7 +390,9 @@ class _PresenceModePageState extends ConsumerState<PresenceModePage> {
                     const Divider(thickness: 1.5),
                     const SizedBox(height: 8.0),
                     Text(
-                      LocaleKeys.alert_card_no_card_description_on_attendance.tr(context: context),
+                      LocaleKeys.alert_card_no_card_description_on_attendance.tr(context: context, namedArgs: {
+                        'attendanceMode': "attendance_mode.${widget._attendanceMode.toLowerCase()}".tr(context: context)
+                      }),
                       textAlign: TextAlign.justify,
                       style: Theme.of(context).textTheme.labelMedium,
                     ),
