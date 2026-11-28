@@ -320,6 +320,7 @@ class BleService {
         if (kDebugMode) {
           debugPrintStack(stackTrace: trace, label: "Error during device disconnection");
         }
+        return BleConnectionStatus.failed_disconnect;
       } finally {
         _updateDeviceState(device, BleConnectionState.disconnected);
         _writeCharacteristic = null;
