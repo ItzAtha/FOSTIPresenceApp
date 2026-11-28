@@ -151,6 +151,7 @@ class _MemberPageState extends ConsumerState<MemberPage> {
                   const SizedBox(height: 16.0),
                   DropdownButtonFormField<Divisions>(
                     initialValue: selectedDivision,
+                    isExpanded: true,
                     decoration: InputDecoration(
                       labelText: LocaleKeys.member_page_edit_dialog_division_field_label.tr(
                         context: context,
@@ -164,7 +165,7 @@ class _MemberPageState extends ConsumerState<MemberPage> {
                       ),
                     ),
                     items: Divisions.values.map((item) {
-                      return DropdownMenuItem<Divisions>(value: item, child: Text(item.aliases));
+                      return DropdownMenuItem<Divisions>(value: item, child: Text(item.aliases, overflow: TextOverflow.ellipsis));
                     }).toList(),
                     onChanged: (Divisions? value) {
                       if (value == selectedDivision) return;
