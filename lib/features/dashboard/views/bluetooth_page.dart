@@ -250,6 +250,28 @@ class _BluetoothPageState extends State<BluetoothPage> {
                                   autoCloseDuration: const Duration(seconds: 2),
                                   animationDuration: const Duration(milliseconds: 500),
                                 );
+                              } else if (status == BleConnectionStatus.failed_disconnect) {
+                                Toastification().show(
+                                  title: Text(
+                                    LocaleKeys.notification_bluetooth_title.tr(context: context),
+                                  ),
+                                  description: Text(
+                                    LocaleKeys.notification_bluetooth_description_disconnect_failed
+                                        .tr(
+                                      context: context,
+                                      namedArgs: {
+                                        'device': deviceName.isNotEmpty
+                                            ? deviceName
+                                            : unknownDevice,
+                                      },
+                                    ),
+                                  ),
+                                  type: ToastificationType.error,
+                                  style: ToastificationStyle.flat,
+                                  alignment: Alignment.bottomCenter,
+                                  autoCloseDuration: const Duration(seconds: 2),
+                                  animationDuration: const Duration(milliseconds: 500),
+                                );
                               } else if (status == BleConnectionStatus.no_device_connected) {
                                 Toastification().show(
                                   title: Text(
