@@ -31,6 +31,25 @@ enum ValidateStatus {
   event_not_exists,
 }
 
+enum ManualAttendanceType {
+  permission("izin"),
+  alpha("alpa");
+
+  final String id;
+
+  const ManualAttendanceType(this.id);
+}
+
+enum AttendanceMode {
+  participant("PESERTA"),
+  committee("PANITIA"),
+  bphi("BPHI");
+
+  final String id;
+
+  const AttendanceMode(this.id);
+}
+
 class PresenceModePage extends ConsumerStatefulWidget {
   const PresenceModePage({super.key, required this._attendanceMode});
 
@@ -47,6 +66,9 @@ class _PresenceModePageState extends ConsumerState<PresenceModePage> {
   bool isSuccessAttendance = false;
   bool isManualAttendance = false;
   bool isLoadingToAttendance = false;
+
+  AttendanceMode? attendanceMode;
+  ManualAttendanceType? manualAttendanceType;
   ManualAttendanceStatus manualAttendanceStatus = ManualAttendanceStatus.none;
 
   Timer? btTimerChecker;
@@ -114,11 +136,13 @@ class _PresenceModePageState extends ConsumerState<PresenceModePage> {
               jsonPayload = {
                 "message": "Member with NIM ${member?.nim} is not yet attended the active event.",
                 "status": "MEMBER_NOT_YET_ATTENDANCE",
+                "manual_type": manualAttendanceType?.id,
                 "data": {
                   "memberId": member?.memberId,
                   "nama": member?.name,
                   "nim": member?.nim,
                   "divisi": member?.division.aliases,
+                  "attendance_mode": attendanceMode?.id,
                 },
               };
 
@@ -270,7 +294,11 @@ class _PresenceModePageState extends ConsumerState<PresenceModePage> {
               animationDuration: const Duration(milliseconds: 500),
             );
 
-            if (isSuccess) memberNIMController.clear();
+            if (isSuccess) {
+              memberNIMController.clear();
+              attendanceMode = null;
+              manualAttendanceType = null;
+            }
           } on TimeoutException {
             if (!mounted) return;
 
@@ -287,6 +315,8 @@ class _PresenceModePageState extends ConsumerState<PresenceModePage> {
             );
           } finally {
             memberNIMController.clear();
+            attendanceMode = null;
+            manualAttendanceType = null;
 
             setState(() {
               callbackMsgLocale = "";
@@ -621,6 +651,70 @@ class _PresenceModePageState extends ConsumerState<PresenceModePage> {
                           value.toString().length < 10 ||
                           value.toString().length > 10) {
                         return LocaleKeys.attendance_page_mode_page_nim_field_required_invalid.tr(
+                          context: context,
+                        );
+                      }
+                      return null;
+                    },
+                  ),
+                  const SizedBox(height: 16.0),
+                  DropdownButtonFormField<AttendanceMode>(
+                    initialValue: attendanceMode,
+                    isDense: true,
+                    decoration: InputDecoration(
+                      labelText: LocaleKeys.attendance_page_mode_page_manual_attendance_mode_field_label.tr(
+                        context: context,
+                      ),
+                      hintText: LocaleKeys.attendance_page_mode_page_manual_attendance_mode_field_hint.tr(
+                        context: context,
+                      ),
+                      prefixIcon: const Center(
+                        widthFactor: 1.0,
+                        child: FaIcon(FontAwesomeIcons.idBadge, size: 24.0),
+                      ),
+                    ),
+                    items: AttendanceMode.values.map((item) {
+                      return DropdownMenuItem<AttendanceMode>(value: item, child: Text("attendance_mode.${item.name.toLowerCase()}".tr(context: context), overflow: TextOverflow.ellipsis));
+                    }).toList(),
+                    onChanged: (AttendanceMode? value) {
+                      if (value == attendanceMode) return;
+                      setState(() => attendanceMode = value);
+                    },
+                    validator: (AttendanceMode? value) {
+                      if (value == null) {
+                        return LocaleKeys.attendance_page_mode_page_manual_attendance_mode_field_required.tr(
+                          context: context,
+                        );
+                      }
+                      return null;
+                    },
+                  ),
+                  const SizedBox(height: 16.0),
+                  DropdownButtonFormField<ManualAttendanceType>(
+                    initialValue: manualAttendanceType,
+                    isDense: true,
+                    decoration: InputDecoration(
+                      labelText: LocaleKeys.attendance_page_mode_page_manual_attendance_type_field_label.tr(
+                        context: context,
+                      ),
+                      hintText: LocaleKeys.attendance_page_mode_page_manual_attendance_type_field_hint.tr(
+                        context: context,
+                      ),
+                      prefixIcon: const Center(
+                        widthFactor: 1.0,
+                        child: FaIcon(FontAwesomeIcons.userPen, size: 24.0),
+                      ),
+                    ),
+                    items: ManualAttendanceType.values.map((item) {
+                      return DropdownMenuItem<ManualAttendanceType>(value: item, child: Text("attendance_mode.manual.${item.name.toLowerCase()}".tr(context: context), overflow: TextOverflow.ellipsis));
+                    }).toList(),
+                    onChanged: (ManualAttendanceType? value) {
+                      if (value == manualAttendanceType) return;
+                      setState(() => manualAttendanceType = value);
+                    },
+                    validator: (ManualAttendanceType? value) {
+                      if (value == null) {
+                        return LocaleKeys.attendance_page_mode_page_manual_attendance_type_field_required.tr(
                           context: context,
                         );
                       }
