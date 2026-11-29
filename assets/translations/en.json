@@ -214,7 +214,11 @@
   "attendance_mode": {
     "participant": "Participant",
     "committee": "Committee",
-    "bphi": "BPHI"
+    "bphi": "BPHI",
+    "manual": {
+      "permission": "Permission",
+      "alpha": "Alpha"
+    }
   },
 
   "alert_card": {
@@ -414,6 +418,18 @@
       "manual": {
         "title": "Manual Attendance",
         "information": "Write a Member NIM below to manually attend on current active event.",
+        "attendance_mode_field": {
+          "label": "Attendance Mode",
+          "hint": "Select attendance mode",
+          "required": "Attendance mode can't be empty"
+        },
+
+        "attendance_type_field": {
+          "label": "Manual Attendance Type",
+          "hint": "Select attendance type",
+          "required": "Manual attendance type can't be empty"
+        },
+
         "button": "Attend Member"
       }
     }

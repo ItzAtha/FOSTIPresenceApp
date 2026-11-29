@@ -214,7 +214,11 @@
   "attendance_mode": {
     "participant": "Peserta",
     "committee": "Panitia",
-    "bphi": "BPHI"
+    "bphi": "BPHI",
+    "manual": {
+      "permission": "Izin",
+      "alpha": "Alpa"
+    }
   },
 
   "alert_card": {
@@ -414,6 +418,18 @@
       "manual": {
         "title": "Presensi Manual",
         "information": "Tulis NIM Anggota di bawah ini untuk melakukan presensi secara manual pada acara yang aktif saat ini.",
+        "attendance_mode_field": {
+          "label": "Mode Kehadiran",
+          "hint": "Pilih mode kehadiran",
+          "required": "Mode kehadiran tidak boleh kosong"
+        },
+
+        "attendance_type_field": {
+          "label": "Tipe Kehadiran Manual",
+          "hint": "Pilih tipe kehadiran",
+          "required": "Tipe kehadiran manual tidak boleh kosong"
+        },
+
         "button": "Hadiri Anggota"
       }
     }
