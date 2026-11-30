@@ -226,7 +226,8 @@
       "title": "Tidak ada Perangkat Bluetooth",
       "description": {
         "on_register": "Tidak ada perangkat Bluetooth yang terhubung. Harap hubungkan ke Bluetooth ESP32 terlebih dahulu di Halaman Bluetooth dari tombol aksi [ + ] sebelum mendaftarkan anggota baru.",
-        "on_attendance": "Tidak ada perangkat Bluetooth yang terhubung. Harap hubungkan ke Bluetooth ESP32 terlebih dahulu di Halaman Bluetooth dari tombol aksi [ + ] sebelum melakukan presensi."
+        "on_attendance": "Tidak ada perangkat Bluetooth yang terhubung. Harap hubungkan ke Bluetooth ESP32 terlebih dahulu di Halaman Bluetooth dari tombol aksi [ + ] sebelum melakukan presensi.",
+        "on_rescan_card": "Tidak ada perangkat Bluetooth yang terhubung. Harap hubungkan ke Bluetooth ESP32 terlebih dahulu di Halaman Bluetooth dari tombol aksi [ + ] sebelum memindai ulang kartu anggota."
       }
     },
 
