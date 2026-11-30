@@ -12,6 +12,7 @@ class MemberCardWidget extends StatefulWidget {
   final String _nim;
   final Divisions _division;
   final void Function() _editButton;
+  final void Function() _rescanButton;
 
   const MemberCardWidget({
     super.key,
@@ -19,6 +20,7 @@ class MemberCardWidget extends StatefulWidget {
     required this._nim,
     required this._division,
     required this._editButton,
+    required this._rescanButton,
   });
 
   @override
@@ -58,6 +60,7 @@ class _MemberCardWidgetState extends State<MemberCardWidget> {
 
   @override
   Widget build(BuildContext context) {
+    print(widget._division);
     String generation =
         "${widget._nim.substring(4, 6)}/${((int.tryParse(widget._nim.substring(4, 6)) ?? 0) + 1).toString()}";
 
@@ -132,23 +135,50 @@ class _MemberCardWidgetState extends State<MemberCardWidget> {
                 AnimatedContainer(
                   duration: const Duration(milliseconds: 180),
                   width: editButtonWidth,
-                  color: Colors.orange,
+                  color: Colors.transparent,
                   child: editButtonWidth > 0
                       ? Material(
                           color: Colors.transparent,
-                          child: InkWell(
-                            onTap: widget._editButton,
-                            child: const Center(
-                              child: Padding(
-                                padding: EdgeInsets.all(AppSizes.p8),
-                                child: FaIcon(
-                                  FontAwesomeIcons.pen,
-                                  color: Colors.white,
-                                  size: 20.0,
+                          child: Column(
+                            children: <Widget>[
+                              Expanded(
+                                child: InkWell(
+                                  onTap: widget._editButton,
+                                  child: Container(
+                                    color: Colors.orange,
+                                    child: const Center(
+                                      child: Padding(
+                                        padding: EdgeInsets.all(AppSizes.p8),
+                                        child: FaIcon(
+                                          FontAwesomeIcons.pen,
+                                          color: Colors.white,
+                                          size: 20.0,
+                                        ),
+                                      ),
+                                    ),
+                                  )
                                 ),
                               ),
-                            ),
-                          ),
+                              if (widget._division == Divisions.bphi) Expanded(
+                                child: InkWell(
+                                  onTap: widget._rescanButton,
+                                  child: Container(
+                                    color: Colors.green,
+                                    child: const Center(
+                                      child: Padding(
+                                        padding: EdgeInsets.all(AppSizes.p8),
+                                        child: FaIcon(
+                                          FontAwesomeIcons.idCard,
+                                          color: Colors.white,
+                                          size: 20.0,
+                                        ),
+                                      ),
+                                    ),
+                                  )
+                                ),
+                              ),
+                            ],
+                          )
                         )
                       : null,
                 ),
