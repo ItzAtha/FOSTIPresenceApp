@@ -226,7 +226,8 @@
       "title": "No Bluetooth Device",
       "description": {
         "on_register": "There no Bluetooth device are connected. Please connect to ESP32 Bluetooth first in Bluetooth Page from action button [ + ] before register new member.",
-        "on_attendance": "There no Bluetooth device are connected. Please connect to ESP32 Bluetooth first in Bluetooth Page from action button [ + ] before attendance."
+        "on_attendance": "There no Bluetooth device are connected. Please connect to ESP32 Bluetooth first in Bluetooth Page from action button [ + ] before attendance.",
+        "on_rescan_card": "There no Bluetooth device are connected. Please connect to ESP32 Bluetooth first in Bluetooth Page from action button [ + ] before re-scan member card."
       }
     },
 
