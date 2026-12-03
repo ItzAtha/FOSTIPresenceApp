@@ -18,13 +18,14 @@ enum Roles {
 
 @JsonEnum(fieldRename: FieldRename.screamingSnake)
 enum Information {
-  present("HADIR"),
-  permission("IZIN"),
-  absent("TIDAK_HADIR");
+  present("HADIR", "HADIR"),
+  permission("IZIN", "IZIN"),
+  absent("TIDAK_HADIR", "ALPA");
 
+  final String id;
   final String name;
 
-  Information(this.name);
+  Information(this.id, this.name);
 }
 
 @freezed
