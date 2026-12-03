@@ -82,6 +82,12 @@
           "decode_error": "Gagal deserialisasi data pada ESP32!"
         },
 
+        "on_rescan": {
+          "success": "Kartu anggota berhasil dipindai ulang dari ID Kartu {oldCardId} ke {newCardId}!",
+          "failed": "Gagal memindai ulang kartu anggota dengan ID Kartu {oldCardId}!",
+          "equals": "Tidak bisa memindai ulang kartu anggota dengan ID Kartu yang sama {cardId}!"
+        },
+
         "on_timeout": "Waktu permintaan habis. Silakan coba lagi."
       }
     },
