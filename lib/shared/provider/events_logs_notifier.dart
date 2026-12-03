@@ -39,7 +39,7 @@ class EventsLogsNotifier extends _$EventsLogsNotifier {
             logoutDate = DateTime.tryParse(logJson['tanggal_keluar']);
           } catch (_) {}
           Information information = Information.values.firstWhere(
-            (i) => i.name == logJson['keterangan'],
+            (i) => i.id == logJson['keterangan'],
           );
 
           EventLogModel logModel = EventLogModel(
