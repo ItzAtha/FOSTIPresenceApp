@@ -82,6 +82,12 @@
           "decode_error": "Failed to deserialize data on ESP32!"
         },
 
+        "on_rescan": {
+          "success": "Successfully re-scan member card from Card Id {oldCardId} to {newCardId}!",
+          "failed": "Failed re-scan member card with Card Id {oldCardId}!",
+          "equals": "Can't re-scan member card with same Card Id {cardId}!"
+        },
+
         "on_timeout": "Request timeout. Please try again."
       }
     },
