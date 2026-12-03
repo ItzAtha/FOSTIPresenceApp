@@ -20,7 +20,7 @@ enum Roles {
 enum Information {
   present("HADIR"),
   permission("IZIN"),
-  absent("ALPA");
+  absent("TIDAK_HADIR");
 
   final String name;
 
