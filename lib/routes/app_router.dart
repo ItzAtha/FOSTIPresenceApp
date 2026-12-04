@@ -1,5 +1,5 @@
 import 'package:attendance_management/core/app_constants.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/constants/app_routes.dart';
