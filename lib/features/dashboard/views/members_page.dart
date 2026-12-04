@@ -1,10 +1,15 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:adaptive_theme/adaptive_theme.dart';
 import 'package:attendance_management/core/app_constants.dart';
 import 'package:attendance_management/features/dashboard/models/member_filter.dart';
 import 'package:attendance_management/shared/models/member_model.dart';
+import 'package:attendance_management/shared/service/ble_service.dart';
+import 'package:attendance_management/shared/service/stream_listener.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter_blue_plus/flutter_blue_plus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -165,7 +170,10 @@ class _MemberPageState extends ConsumerState<MemberPage> {
                       ),
                     ),
                     items: Divisions.values.map((item) {
-                      return DropdownMenuItem<Divisions>(value: item, child: Text(item.aliases, overflow: TextOverflow.ellipsis));
+                      return DropdownMenuItem<Divisions>(
+                        value: item,
+                        child: Text(item.aliases, overflow: TextOverflow.ellipsis),
+                      );
                     }).toList(),
                     onChanged: (Divisions? value) {
                       if (value == selectedDivision) return;
@@ -225,6 +233,231 @@ class _MemberPageState extends ConsumerState<MemberPage> {
       ),
       builder: (BuildContext context) {
         return memberEditDialog;
+      },
+    );
+  }
+
+  Future<void> memberRescanCardButton({required MemberModel member}) async {
+    // Implementation for rescan card button
+    bool isIdCardDetected = false;
+    BleService bleService = BleService();
+
+    Widget loadingRescan() {
+      return Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: <Widget>[
+            ValueListenableBuilder(
+              valueListenable: AdaptiveTheme.of(context).modeChangeNotifier,
+              builder: (_, mode, child) {
+                return CircularProgressIndicator(
+                  valueColor: AlwaysStoppedAnimation<Color>(
+                    mode == AdaptiveThemeMode.light
+                        ? AppColors.secondary
+                        : AppColors.secondary.withValues(alpha: 0.6),
+                  ),
+                );
+              },
+            ),
+            const SizedBox(height: 16.0),
+            Text("Loading new member Card Id....", style: Theme.of(context).textTheme.labelMedium),
+          ],
+        ),
+      );
+    }
+
+    Widget noBTConnected() {
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          Text(LocaleKeys.alert_card_no_bluetooth_description_on_rescan_card.tr(context: context)),
+          const SizedBox(height: 16.0),
+          const Icon(Icons.bluetooth_disabled, size: 72.0),
+        ],
+      );
+    }
+
+    Widget btConnected() {
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          Text("Tap old ID Card of ${member.name} to re-scan with a new ID Card."),
+          const SizedBox(height: 32.0),
+          !isIdCardDetected ? const FaIcon(FontAwesomeIcons.idCard, size: 72.0) : loadingRescan(),
+        ],
+      );
+    }
+
+    BluetoothDevice? device = bleService.connectedDevice;
+    if (device != null) {
+      bleService.sendBluetoothData(device, '3');
+    }
+
+    var rescanMemberCard = StatefulBuilder(
+      builder: (context, dialogSetState) {
+        return StreamListener(
+          stream: bleService.dataStream,
+          onData: (context, receivedData) {
+            Map<String, dynamic> decodedData = {};
+            Map<String, dynamic> data = {};
+
+            if (kDebugMode) {
+              debugPrint("Received data: $receivedData");
+            }
+
+            try {
+              decodedData = jsonDecode(receivedData);
+              data = decodedData['data'];
+            } catch (_, trace) {
+              if (kDebugMode) {
+                debugPrintStack(
+                  stackTrace: trace,
+                  label: "Error decoding received data",
+                  maxFrames: 5,
+                );
+              }
+            }
+
+            if (decodedData['status'] == "NEW_CARD_DETECTED") {
+              dialogSetState(() => isIdCardDetected = true);
+
+              if (device != null) {
+                String encodeData = "";
+                String newCardId = data['newCardId'];
+
+                if (newCardId.trim() == member.cardId.trim()) {
+                  Map<String, dynamic> jsonPayload = {
+                    "status": "CARD_EQUALS",
+                    "message": "Member old Card Id is same as new Card Id",
+                  };
+
+                  encodeData = jsonEncode(jsonPayload);
+
+                  Toastification().show(
+                    title: Text(LocaleKeys.notification_member_title_main.tr(context: context)),
+                    description: Text(
+                      LocaleKeys.notification_member_description_on_rescan_equals.tr(
+                        context: context,
+                        namedArgs: {'cardId': newCardId},
+                      ),
+                    ),
+                    type: ToastificationType.warning,
+                    style: ToastificationStyle.flat,
+                    alignment: Alignment.bottomCenter,
+                    autoCloseDuration: const Duration(seconds: 2),
+                    animationDuration: const Duration(milliseconds: 500),
+                  );
+                  dialogSetState(() => isIdCardDetected = false);
+                } else {
+                  Map<String, dynamic> jsonPayload = {
+                    "member_id": member.memberId,
+                    "old_card_uid": member.cardId,
+                  };
+
+                  encodeData = jsonEncode(jsonPayload);
+                }
+                bleService.sendBluetoothData(device, encodeData);
+              } else {
+                Toastification().show(
+                  title: Text(LocaleKeys.notification_bluetooth_title.tr(context: context)),
+                  description: Text(
+                    LocaleKeys.notification_bluetooth_description_no_device_connected.tr(
+                      context: context,
+                    ),
+                  ),
+                  type: ToastificationType.warning,
+                  style: ToastificationStyle.flat,
+                  alignment: Alignment.bottomCenter,
+                  autoCloseDuration: const Duration(seconds: 2),
+                  animationDuration: const Duration(milliseconds: 500),
+                );
+                print("No Bluetooth device connected. Cannot send data.");
+                dialogSetState(() => isIdCardDetected = false);
+              }
+            } else if (decodedData['status'] == "TIMEOUT_NO_DATA") {
+              Toastification().show(
+                title: Text(LocaleKeys.notification_member_title_main.tr(context: context)),
+                description: Text(
+                  LocaleKeys.notification_member_description_on_timeout.tr(context: context),
+                ),
+                type: ToastificationType.error,
+                style: ToastificationStyle.flat,
+                alignment: Alignment.bottomCenter,
+                autoCloseDuration: const Duration(seconds: 2),
+                animationDuration: const Duration(milliseconds: 500),
+              );
+              dialogSetState(() => isIdCardDetected = false);
+            } else {
+              String oldCardUID = data['oldCardId'] ?? "";
+              String newCardUID = data['newCardId'] ?? "";
+              ToastificationType notificationType = ToastificationType.error;
+
+              if (decodedData['status'] == "RESCAN_CARD_SUCCESS") {
+                notificationType = ToastificationType.success;
+                ref.invalidate(membersProvider);
+              }
+
+              if (device != null) {
+                bleService.sendBluetoothData(device, 'Cancel');
+              }
+
+              dialogSetState(() => isIdCardDetected = false);
+              context.pop();
+
+              Toastification().show(
+                title: Text(LocaleKeys.notification_member_title_main.tr(context: context)),
+                description: Text(
+                  (decodedData['message_locale'] as String).tr(
+                    context: context,
+                    namedArgs: {'oldCardId': oldCardUID, "newCardId": newCardUID},
+                  ),
+                ),
+                type: notificationType,
+                style: ToastificationStyle.flat,
+                alignment: Alignment.bottomCenter,
+                autoCloseDuration: const Duration(seconds: 2),
+                animationDuration: const Duration(milliseconds: 500),
+              );
+            }
+          },
+          child: AlertDialog(
+            title: const Center(child: Text("Re-Scan Member Card")),
+            content: ValueListenableBuilder(
+              valueListenable: bleService.activeConnectionState,
+              builder: (context, state, child) {
+                return state == BleConnectionState.connected ? btConnected() : noBTConnected();
+              },
+            ),
+            actions: <Widget>[
+              OutlinedButton(
+                onPressed: () {
+                  if (device != null) {
+                    bleService.sendBluetoothData(device, 'Cancel');
+                  }
+                  context.pop();
+                },
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: AppColors.dangerZone,
+                  side: const BorderSide(color: AppColors.dangerZone),
+                ),
+                child: Text(LocaleKeys.dialog_button_cancel.tr(context: context)),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      animationStyle: const AnimationStyle(
+        curve: Curves.easeIn,
+        reverseCurve: Curves.easeOut,
+        duration: Duration(milliseconds: 300),
+      ),
+      builder: (BuildContext context) {
+        return rescanMemberCard;
       },
     );
   }
@@ -534,6 +767,8 @@ class _MemberPageState extends ConsumerState<MemberPage> {
                                               membersData: members,
                                               memberData: memberData,
                                             ),
+                                            rescanButton: () =>
+                                                memberRescanCardButton(member: memberData),
                                           ),
                                         ),
                                       ),
