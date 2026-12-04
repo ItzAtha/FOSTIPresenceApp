@@ -60,7 +60,6 @@ class _MemberCardWidgetState extends State<MemberCardWidget> {
 
   @override
   Widget build(BuildContext context) {
-    print(widget._division);
     String generation =
         "${widget._nim.substring(4, 6)}/${((int.tryParse(widget._nim.substring(4, 6)) ?? 0) + 1).toString()}";
 
