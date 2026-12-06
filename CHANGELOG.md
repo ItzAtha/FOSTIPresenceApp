@@ -132,3 +132,28 @@ release.
 - Fix when member failed to do attendance, screen will stick on loading attendance process.
 - Fix error when showing member profile after doing an attendance caused by NIM field label
   translation path miss configuration in presence mode page.
+
+## [1.3.0] - 2026-12-06
+
+### Added
+
+- Add notification when bluetooth failed to disconnect.
+- Add attendance mode field when showing member data in attendance page.
+- Add Attendance Mode and Manual Attendance Type Dropdown options to Manual Attendance Page.
+- Add re-scan member card on Member Page (only for BPHI role).
+
+### Changed
+
+- Change message on card in each attendance page to use based on current attendance mode.
+
+#### Development & Toolchain
+
+- Migrate from Flutter Material to Material UI.
+- Upgrade Kotlin from 2.3.20 to 2.4.21.
+- Upgrade Flutter from 3.47.2 to 3.50.1.
+- Upgrade dependencies to their latest compatible versions.
+
+### Fixed
+
+- Fix mismatch label text on member ID card field in attendance page when showing member data.
+- Fix Divisions Dropdown on Member Page throws widget overflow warning when out of parent widget.
