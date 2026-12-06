@@ -31,7 +31,7 @@ Proyek ini merupakan bagian dari arsitektur *polyrepo* yang terdiri dari tiga re
 
 | Komponen            | Teknologi                            | Repositori                                                                                      |
 |:--------------------|:-------------------------------------|:------------------------------------------------------------------------------------------------|
-| **Firmware IoT**    | ESP32 (PlatformIO)                   | [`itzatha/fostipresenceapp`](https://github.com/itzatha/fostipresence)                          |
+| **Firmware IoT**    | ESP32 (PlatformIO)                   | [`itzatha/fostipresence`](https://github.com/itzatha/fostipresence)                             |
 | **Aplikasi Mobile** | Flutter (Android), BLE               | [`itzatha/fostipresenceapp`](https://github.com/itzatha/fostipresenceapp)                       |
 | **Backend API**     | Node.js, Express, TypeScript, Prisma | [`airlanggapradana/fosti_presensi_api`](https://github.com/airlanggapradana/fosti_presensi_api) |
 

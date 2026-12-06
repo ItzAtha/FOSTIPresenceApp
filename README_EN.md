@@ -29,7 +29,7 @@ This project is part of a *polyrepo* architecture consisting of three separate r
 
 | Component        | Technology                           | Repository                                                                                      |
 |:-----------------|:-------------------------------------|:------------------------------------------------------------------------------------------------|
-| **IoT Firmware** | ESP32 (PlatformIO)                   | [`itzatha/fostipresenceapp`](https://github.com/itzatha/fostipresence)                          |
+| **IoT Firmware** | ESP32 (PlatformIO)                   | [`itzatha/fostipresence`](https://github.com/itzatha/fostipresence)                             |
 | **Mobile App**   | Flutter (Android), BLE               | [`itzatha/fostipresenceapp`](https://github.com/itzatha/fostipresenceapp)                       |
 | **Backend API**  | Node.js, Express, TypeScript, Prisma | [`airlanggapradana/fosti_presensi_api`](https://github.com/airlanggapradana/fosti_presensi_api) |
 
