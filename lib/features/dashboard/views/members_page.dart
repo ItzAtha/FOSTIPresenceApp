@@ -760,6 +760,7 @@ class _MemberPageState extends ConsumerState<MemberPage> {
                                         verticalOffset: 50.0,
                                         child: FadeInAnimation(
                                           child: MemberCardWidget(
+                                            key: ValueKey(memberData.memberId),
                                             name: memberData.name,
                                             nim: memberData.nim,
                                             division: memberData.division,

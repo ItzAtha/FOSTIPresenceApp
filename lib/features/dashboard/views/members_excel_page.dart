@@ -1155,6 +1155,7 @@ class _MembersExcelPageState extends State<MembersExcelPage> {
                                         verticalOffset: 50.0,
                                         child: FadeInAnimation(
                                           child: MemberExcelCardWidget(
+                                            key: ValueKey(memberExcelFile.path),
                                             name: memberExcelName,
                                             data: memberExcelData,
                                             viewButton: () => MemberExcelViewRoute(

@@ -1124,6 +1124,7 @@ class _EventPageState extends ConsumerState<EventPage> {
                                         verticalOffset: 50.0,
                                         child: FadeInAnimation(
                                           child: EventCardWidget(
+                                            key: ValueKey(eventData.eventId),
                                             title: eventData.title,
                                             description: eventData.description,
                                             location: eventData.location,
