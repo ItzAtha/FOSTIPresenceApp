@@ -207,6 +207,7 @@ class _PresenceMenuPageState extends State<PresenceMenuPage> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: <Widget>[
           ExpandablePageView.builder(
+            alignment: Alignment.center,
             controller: carouselController,
             clipBehavior: Clip.none,
             itemCount: modeOptions.length,
