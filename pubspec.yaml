@@ -71,6 +71,7 @@ dependencies:
   url_launcher: ^6.3.2
   flutter_background_service: ^5.1.0
   flutter_local_notifications: ^23.0.4
+  auto_size_text: ^3.0.0
 
 dev_dependencies:
   flutter_test:
