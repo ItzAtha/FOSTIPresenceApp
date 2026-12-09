@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import 'package:auto_size_text/auto_size_text.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -150,7 +151,7 @@ class DestinationNavbarWidget extends StatelessWidget {
             children: <Widget>[
               icon,
               const SizedBox(height: 4.0),
-              Text(label.tr(context: context), style: Theme.of(context).textTheme.labelSmall),
+              AutoSizeText(label.tr(context: context), style: Theme.of(context).textTheme.labelSmall, maxLines: 1, minFontSize: 10.0, overflow: TextOverflow.ellipsis),
             ],
           ),
           onTap: () {

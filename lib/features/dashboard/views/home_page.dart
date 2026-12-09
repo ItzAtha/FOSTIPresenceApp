@@ -2,6 +2,7 @@ import 'package:adaptive_theme/adaptive_theme.dart';
 import 'package:attendance_management/shared/models/event_model.dart';
 import 'package:attendance_management/shared/models/member_model.dart';
 import 'package:attendance_management/shared/provider/members_notifier.dart';
+import 'package:auto_size_text/auto_size_text.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -152,6 +153,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                         children: <Widget>[
                           Container(
                             height: 50.0,
+                            padding: const EdgeInsets.symmetric(horizontal: AppSizes.p8),
                             color: AppColors.primary,
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
@@ -162,11 +164,16 @@ class _HomePageState extends ConsumerState<HomePage> {
                                   size: 20.0,
                                 ),
                                 const SizedBox(width: 8.0),
-                                Text(
-                                  LocaleKeys.home_page_stats_total_member.tr(context: context),
-                                  style: Theme.of(context).textTheme.labelLarge
-                                      ?.copyWith(color: Colors.white, fontWeight: FontWeight.bold),
-                                ),
+                                Flexible(
+                                  child: AutoSizeText(
+                                      LocaleKeys.home_page_stats_total_member.tr(context: context),
+                                      style: Theme.of(context).textTheme.labelLarge
+                                          ?.copyWith(color: Colors.white, fontWeight: FontWeight.bold),
+                                      maxLines: 1,
+                                      minFontSize: 10.0,
+                                      overflow: TextOverflow.ellipsis,
+                                  ),
+                                )
                               ],
                             ),
                           ),
@@ -225,6 +232,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                         children: <Widget>[
                           Container(
                             height: 50.0,
+                            padding: const EdgeInsets.symmetric(horizontal: AppSizes.p8),
                             color: AppColors.primary,
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
@@ -235,11 +243,16 @@ class _HomePageState extends ConsumerState<HomePage> {
                                   size: 20.0,
                                 ),
                                 const SizedBox(width: 8.0),
-                                Text(
-                                  LocaleKeys.home_page_stats_total_event.tr(context: context),
-                                  style: Theme.of(context).textTheme.labelLarge
-                                      ?.copyWith(color: Colors.white, fontWeight: FontWeight.bold),
-                                ),
+                                Flexible(
+                                  child: AutoSizeText(
+                                    LocaleKeys.home_page_stats_total_event.tr(context: context),
+                                    style: Theme.of(context).textTheme.labelLarge
+                                        ?.copyWith(color: Colors.white, fontWeight: FontWeight.bold),
+                                    maxLines: 1,
+                                    minFontSize: 10.0,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                )
                               ],
                             ),
                           ),
