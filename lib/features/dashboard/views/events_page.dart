@@ -33,6 +33,7 @@ class EventPage extends ConsumerStatefulWidget {
 class _EventPageState extends ConsumerState<EventPage> {
   int currentPage = 1;
   String searchQuery = "";
+  bool isLoadingState = false;
   static const int maxEventPerPage = 12;
 
   DateTime? selectedDateTime;
@@ -497,7 +498,7 @@ class _EventPageState extends ConsumerState<EventPage> {
   void validateFormInput({EventModel? eventData}) async {
     FormState? form = formKey.currentState;
 
-    if (form != null) {
+    if (form != null && !isLoadingState) {
       if (form.validate()) {
         if (!await ConnectivityUtils.checkConnection()) {
           if (!mounted) return;
@@ -515,6 +516,7 @@ class _EventPageState extends ConsumerState<EventPage> {
           );
           return;
         }
+        setState(() => isLoadingState = true);
 
         DateTime rawDateTime = DateTime.parse(eventDateTimeController.text);
         DateTime dateTime = DateTime(
@@ -609,6 +611,7 @@ class _EventPageState extends ConsumerState<EventPage> {
             );
           }
         }
+        setState(() => isLoadingState = false);
 
         context.pop();
         clearFieldForm();
