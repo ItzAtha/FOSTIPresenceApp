@@ -162,7 +162,7 @@ class _MemberExcelCardWidgetState extends State<MemberExcelCardWidget> {
                 AnimatedContainer(
                   duration: const Duration(milliseconds: 180),
                   width: editButtonWidth,
-                  color: Colors.orange,
+                  color: Colors.transparent,
                   child: editButtonWidth > 0
                       ? Material(
                           color: Colors.transparent,
