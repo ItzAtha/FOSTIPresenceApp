@@ -432,6 +432,7 @@ class _MembersExcelPageState extends State<MembersExcelPage> {
               const SizedBox(height: 32.0),
               TextFormField(
                 controller: excelNameController,
+                contextMenuBuilder: buildContextMenu,
                 decoration: InputDecoration(
                   labelText: LocaleKeys.excel_upload_page_dialog_name_field.tr(context: context),
                   hintText: "Daftar Anggota FOSTI 202X.xlsx",
@@ -638,6 +639,7 @@ class _MembersExcelPageState extends State<MembersExcelPage> {
               const SizedBox(height: 16.0),
               TextFormField(
                 controller: excelNameController,
+                contextMenuBuilder: buildContextMenu,
                 decoration: InputDecoration(
                   labelText: LocaleKeys.excel_upload_page_dialog_name_field.tr(context: context),
                   hintText: "Daftar Anggota FOSTI 202X.xlsx",
@@ -1076,6 +1078,7 @@ class _MembersExcelPageState extends State<MembersExcelPage> {
               Expanded(
                 child: SearchBar(
                   controller: searchBarController,
+                  contextMenuBuilder: buildContextMenu,
                   leading: const Icon(Icons.search),
                   trailing: <Widget>[
                     if (searchQuery.isNotEmpty)
@@ -1252,6 +1255,13 @@ class _MembersExcelPageState extends State<MembersExcelPage> {
               );
             }
           : null,
+    );
+  }
+
+  Widget buildContextMenu(BuildContext context, EditableTextState editableTextState) {
+    return IconButtonTheme(
+      data: const IconButtonThemeData(),
+      child: AdaptiveTextSelectionToolbar.editableText(editableTextState: editableTextState),
     );
   }
 

@@ -137,7 +137,9 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
 
           Toastification().show(
             title: Text(LocaleKeys.notification_member_title_register.tr(context: context)),
-            description: Text(callbackMsgLocale.tr(context: context, namedArgs: {'cardId': cardId})),
+            description: Text(
+              callbackMsgLocale.tr(context: context, namedArgs: {'cardId': cardId}),
+            ),
             type: notificationType,
             style: ToastificationStyle.flat,
             alignment: Alignment.bottomCenter,
@@ -311,6 +313,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                   TextFormField(
                     readOnly: true,
                     controller: memberIdCardController,
+                    contextMenuBuilder: buildContextMenu,
                     decoration: InputDecoration(
                       labelText: LocaleKeys.register_page_form_card_id_field.tr(context: context),
                       prefixIcon: const Center(
@@ -322,6 +325,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                   const SizedBox(height: 16.0),
                   TextFormField(
                     controller: memberNameController,
+                    contextMenuBuilder: buildContextMenu,
                     decoration: InputDecoration(
                       labelText: LocaleKeys.register_page_form_name_field_title.tr(
                         context: context,
@@ -346,6 +350,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                   const SizedBox(height: 16.0),
                   TextFormField(
                     controller: memberNIMController,
+                    contextMenuBuilder: buildContextMenu,
                     decoration: InputDecoration(
                       labelText: LocaleKeys.register_page_form_nim_field_title.tr(context: context),
                       hintText: "L200250001",
@@ -459,6 +464,13 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
           ],
         ),
       ),
+    );
+  }
+
+  Widget buildContextMenu(BuildContext context, EditableTextState editableTextState) {
+    return IconButtonTheme(
+      data: const IconButtonThemeData(),
+      child: AdaptiveTextSelectionToolbar.editableText(editableTextState: editableTextState),
     );
   }
 

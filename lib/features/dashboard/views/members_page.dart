@@ -88,6 +88,7 @@ class _MemberPageState extends ConsumerState<MemberPage> {
                   const SizedBox(height: 8.0),
                   TextFormField(
                     controller: memberNameController,
+                    contextMenuBuilder: buildContextMenu,
                     decoration: InputDecoration(
                       labelText: LocaleKeys.member_page_edit_dialog_name_field_title.tr(
                         context: context,
@@ -115,6 +116,7 @@ class _MemberPageState extends ConsumerState<MemberPage> {
                   const SizedBox(height: 16.0),
                   TextFormField(
                     controller: memberNIMController,
+                    contextMenuBuilder: buildContextMenu,
                     decoration: InputDecoration(
                       isDense: true,
                       labelText: LocaleKeys.member_page_edit_dialog_nim_field_title.tr(
@@ -678,6 +680,7 @@ class _MemberPageState extends ConsumerState<MemberPage> {
               Expanded(
                 child: SearchBar(
                   controller: searchBarController,
+                  contextMenuBuilder: buildContextMenu,
                   leading: const Icon(Icons.search),
                   trailing: <Widget>[
                     if (searchQuery.isNotEmpty)
@@ -857,6 +860,13 @@ class _MemberPageState extends ConsumerState<MemberPage> {
               );
             }
           : null,
+    );
+  }
+
+  Widget buildContextMenu(BuildContext context, EditableTextState editableTextState) {
+    return IconButtonTheme(
+      data: const IconButtonThemeData(),
+      child: AdaptiveTextSelectionToolbar.editableText(editableTextState: editableTextState),
     );
   }
 

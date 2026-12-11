@@ -79,6 +79,7 @@ class _EventPageState extends ConsumerState<EventPage> {
               const SizedBox(height: 8.0),
               TextFormField(
                 controller: eventNameController,
+                contextMenuBuilder: buildContextMenu,
                 decoration: InputDecoration(
                   labelText: LocaleKeys.event_page_dialog_name_field_title.tr(context: context),
                   hintText: "Event FOSTI 202X",
@@ -102,6 +103,7 @@ class _EventPageState extends ConsumerState<EventPage> {
               const SizedBox(height: 16.0),
               TextFormField(
                 controller: eventDescController,
+                contextMenuBuilder: buildContextMenu,
                 decoration: InputDecoration(
                   labelText: LocaleKeys.event_page_dialog_description_field_title.tr(
                     context: context,
@@ -130,6 +132,7 @@ class _EventPageState extends ConsumerState<EventPage> {
               const SizedBox(height: 16.0),
               TextFormField(
                 controller: eventLocController,
+                contextMenuBuilder: buildContextMenu,
                 decoration: InputDecoration(
                   labelText: LocaleKeys.event_page_dialog_location_field_title.tr(context: context),
                   hintText: "Gedung J, Kampus 2, UMS",
@@ -156,6 +159,7 @@ class _EventPageState extends ConsumerState<EventPage> {
               const SizedBox(height: 16.0),
               TextFormField(
                 controller: eventDateTimeController,
+                contextMenuBuilder: buildContextMenu,
                 readOnly: true,
                 decoration: InputDecoration(
                   labelText: LocaleKeys.event_page_dialog_date_field_title_label.tr(
@@ -310,6 +314,7 @@ class _EventPageState extends ConsumerState<EventPage> {
               const SizedBox(height: 8.0),
               TextFormField(
                 controller: eventNameController,
+                contextMenuBuilder: buildContextMenu,
                 decoration: InputDecoration(
                   labelText: LocaleKeys.event_page_dialog_name_field_title.tr(context: context),
                   hintText: "Event FOSTI 202X",
@@ -333,6 +338,7 @@ class _EventPageState extends ConsumerState<EventPage> {
               const SizedBox(height: 16.0),
               TextFormField(
                 controller: eventDescController,
+                contextMenuBuilder: buildContextMenu,
                 decoration: InputDecoration(
                   labelText: LocaleKeys.event_page_dialog_description_field_title.tr(
                     context: context,
@@ -361,6 +367,7 @@ class _EventPageState extends ConsumerState<EventPage> {
               const SizedBox(height: 16.0),
               TextFormField(
                 controller: eventLocController,
+                contextMenuBuilder: buildContextMenu,
                 decoration: InputDecoration(
                   labelText: LocaleKeys.event_page_dialog_location_field_title.tr(context: context),
                   hintText: "Gedung J, Kampus 2, UMS",
@@ -387,6 +394,7 @@ class _EventPageState extends ConsumerState<EventPage> {
               const SizedBox(height: 16.0),
               TextFormField(
                 controller: eventDateTimeController,
+                contextMenuBuilder: buildContextMenu,
                 readOnly: true,
                 decoration: InputDecoration(
                   labelText: LocaleKeys.event_page_dialog_date_field_title_label.tr(
@@ -1055,6 +1063,7 @@ class _EventPageState extends ConsumerState<EventPage> {
               Expanded(
                 child: SearchBar(
                   controller: searchBarController,
+                  contextMenuBuilder: buildContextMenu,
                   leading: const Icon(Icons.search),
                   trailing: <Widget>[
                     if (searchQuery.isNotEmpty)
@@ -1225,6 +1234,13 @@ class _EventPageState extends ConsumerState<EventPage> {
               );
             }
           : null,
+    );
+  }
+
+  Widget buildContextMenu(BuildContext context, EditableTextState editableTextState) {
+    return IconButtonTheme(
+      data: const IconButtonThemeData(),
+      child: AdaptiveTextSelectionToolbar.editableText(editableTextState: editableTextState),
     );
   }
 

@@ -421,9 +421,15 @@ class _PresenceModePageState extends ConsumerState<PresenceModePage> {
                     const Divider(thickness: 1.5),
                     const SizedBox(height: 8.0),
                     Text(
-                      LocaleKeys.alert_card_no_card_description_on_attendance.tr(context: context, namedArgs: {
-                        'attendanceMode': "attendance_mode.${widget._attendanceMode.toLowerCase()}".tr(context: context)
-                      }),
+                      LocaleKeys.alert_card_no_card_description_on_attendance.tr(
+                        context: context,
+                        namedArgs: {
+                          'attendanceMode':
+                              "attendance_mode.${widget._attendanceMode.toLowerCase()}".tr(
+                                context: context,
+                              ),
+                        },
+                      ),
                       textAlign: TextAlign.justify,
                       style: Theme.of(context).textTheme.labelMedium,
                     ),
@@ -461,7 +467,8 @@ class _PresenceModePageState extends ConsumerState<PresenceModePage> {
   }
 
   Widget showMemberProfile() {
-    memberAttendanceModeController.text = "attendance_mode.${widget._attendanceMode.toLowerCase()}".tr(context: context);
+    memberAttendanceModeController.text = "attendance_mode.${widget._attendanceMode.toLowerCase()}"
+        .tr(context: context);
 
     return Center(
       child: SingleChildScrollView(
@@ -508,8 +515,11 @@ class _PresenceModePageState extends ConsumerState<PresenceModePage> {
             TextField(
               readOnly: true,
               controller: memberAttendanceModeController,
+              contextMenuBuilder: buildContextMenu,
               decoration: InputDecoration(
-                labelText: LocaleKeys.attendance_page_mode_page_attendance_mode_field.tr(context: context),
+                labelText: LocaleKeys.attendance_page_mode_page_attendance_mode_field.tr(
+                  context: context,
+                ),
                 prefixIcon: const SizedBox(
                   width: 48,
                   height: 48,
@@ -522,6 +532,7 @@ class _PresenceModePageState extends ConsumerState<PresenceModePage> {
             TextField(
               readOnly: true,
               controller: memberIdCardController,
+              contextMenuBuilder: buildContextMenu,
               decoration: InputDecoration(
                 labelText: LocaleKeys.attendance_page_mode_page_card_id_field.tr(context: context),
                 prefixIcon: const SizedBox(
@@ -536,6 +547,7 @@ class _PresenceModePageState extends ConsumerState<PresenceModePage> {
             TextField(
               readOnly: true,
               controller: memberNameController,
+              contextMenuBuilder: buildContextMenu,
               decoration: InputDecoration(
                 labelText: LocaleKeys.attendance_page_mode_page_name_field.tr(context: context),
                 prefixIcon: const SizedBox(
@@ -550,8 +562,11 @@ class _PresenceModePageState extends ConsumerState<PresenceModePage> {
             TextField(
               readOnly: true,
               controller: memberNIMController,
+              contextMenuBuilder: buildContextMenu,
               decoration: InputDecoration(
-                labelText: LocaleKeys.attendance_page_mode_page_nim_field_title.tr(context: context),
+                labelText: LocaleKeys.attendance_page_mode_page_nim_field_title.tr(
+                  context: context,
+                ),
                 prefixIcon: const SizedBox(
                   width: 48,
                   height: 48,
@@ -564,6 +579,7 @@ class _PresenceModePageState extends ConsumerState<PresenceModePage> {
             TextField(
               readOnly: true,
               controller: memberDivisionController,
+              contextMenuBuilder: buildContextMenu,
               decoration: InputDecoration(
                 labelText: LocaleKeys.attendance_page_mode_page_division_field.tr(context: context),
                 prefixIcon: const SizedBox(
@@ -627,6 +643,7 @@ class _PresenceModePageState extends ConsumerState<PresenceModePage> {
                   const SizedBox(height: 8.0),
                   TextFormField(
                     controller: memberNIMController,
+                    contextMenuBuilder: buildContextMenu,
                     decoration: InputDecoration(
                       labelText: LocaleKeys.attendance_page_mode_page_nim_field_title.tr(
                         context: context,
@@ -662,19 +679,25 @@ class _PresenceModePageState extends ConsumerState<PresenceModePage> {
                     initialValue: attendanceMode,
                     isDense: true,
                     decoration: InputDecoration(
-                      labelText: LocaleKeys.attendance_page_mode_page_manual_attendance_mode_field_label.tr(
-                        context: context,
-                      ),
-                      hintText: LocaleKeys.attendance_page_mode_page_manual_attendance_mode_field_hint.tr(
-                        context: context,
-                      ),
+                      labelText: LocaleKeys
+                          .attendance_page_mode_page_manual_attendance_mode_field_label
+                          .tr(context: context),
+                      hintText: LocaleKeys
+                          .attendance_page_mode_page_manual_attendance_mode_field_hint
+                          .tr(context: context),
                       prefixIcon: const Center(
                         widthFactor: 1.0,
                         child: FaIcon(FontAwesomeIcons.idBadge, size: 24.0),
                       ),
                     ),
                     items: AttendanceMode.values.map((item) {
-                      return DropdownMenuItem<AttendanceMode>(value: item, child: Text("attendance_mode.${item.name.toLowerCase()}".tr(context: context), overflow: TextOverflow.ellipsis));
+                      return DropdownMenuItem<AttendanceMode>(
+                        value: item,
+                        child: Text(
+                          "attendance_mode.${item.name.toLowerCase()}".tr(context: context),
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      );
                     }).toList(),
                     onChanged: (AttendanceMode? value) {
                       if (value == attendanceMode) return;
@@ -682,9 +705,9 @@ class _PresenceModePageState extends ConsumerState<PresenceModePage> {
                     },
                     validator: (AttendanceMode? value) {
                       if (value == null) {
-                        return LocaleKeys.attendance_page_mode_page_manual_attendance_mode_field_required.tr(
-                          context: context,
-                        );
+                        return LocaleKeys
+                            .attendance_page_mode_page_manual_attendance_mode_field_required
+                            .tr(context: context);
                       }
                       return null;
                     },
@@ -694,19 +717,25 @@ class _PresenceModePageState extends ConsumerState<PresenceModePage> {
                     initialValue: manualAttendanceType,
                     isDense: true,
                     decoration: InputDecoration(
-                      labelText: LocaleKeys.attendance_page_mode_page_manual_attendance_type_field_label.tr(
-                        context: context,
-                      ),
-                      hintText: LocaleKeys.attendance_page_mode_page_manual_attendance_type_field_hint.tr(
-                        context: context,
-                      ),
+                      labelText: LocaleKeys
+                          .attendance_page_mode_page_manual_attendance_type_field_label
+                          .tr(context: context),
+                      hintText: LocaleKeys
+                          .attendance_page_mode_page_manual_attendance_type_field_hint
+                          .tr(context: context),
                       prefixIcon: const Center(
                         widthFactor: 1.0,
                         child: FaIcon(FontAwesomeIcons.userPen, size: 24.0),
                       ),
                     ),
                     items: ManualAttendanceType.values.map((item) {
-                      return DropdownMenuItem<ManualAttendanceType>(value: item, child: Text("attendance_mode.manual.${item.name.toLowerCase()}".tr(context: context), overflow: TextOverflow.ellipsis));
+                      return DropdownMenuItem<ManualAttendanceType>(
+                        value: item,
+                        child: Text(
+                          "attendance_mode.manual.${item.name.toLowerCase()}".tr(context: context),
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      );
                     }).toList(),
                     onChanged: (ManualAttendanceType? value) {
                       if (value == manualAttendanceType) return;
@@ -714,9 +743,9 @@ class _PresenceModePageState extends ConsumerState<PresenceModePage> {
                     },
                     validator: (ManualAttendanceType? value) {
                       if (value == null) {
-                        return LocaleKeys.attendance_page_mode_page_manual_attendance_type_field_required.tr(
-                          context: context,
-                        );
+                        return LocaleKeys
+                            .attendance_page_mode_page_manual_attendance_type_field_required
+                            .tr(context: context);
                       }
                       return null;
                     },
@@ -752,6 +781,13 @@ class _PresenceModePageState extends ConsumerState<PresenceModePage> {
           ],
         ),
       ),
+    );
+  }
+
+  Widget buildContextMenu(BuildContext context, EditableTextState editableTextState) {
+    return IconButtonTheme(
+      data: const IconButtonThemeData(),
+      child: AdaptiveTextSelectionToolbar.editableText(editableTextState: editableTextState),
     );
   }
 
@@ -1023,7 +1059,12 @@ class _PresenceModePageState extends ConsumerState<PresenceModePage> {
 
           Toastification().show(
             title: Text(LocaleKeys.notification_attendance_title_main.tr(context: context)),
-            description: Text((decodedData['message_locale'] as String).tr(context: context, namedArgs: {'cardId': cardUID})),
+            description: Text(
+              (decodedData['message_locale'] as String).tr(
+                context: context,
+                namedArgs: {'cardId': cardUID},
+              ),
+            ),
             type: notificationType,
             style: ToastificationStyle.flat,
             alignment: Alignment.bottomCenter,
