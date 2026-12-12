@@ -157,3 +157,26 @@ release.
 
 - Fix mismatch label text on member ID card field in attendance page when showing member data.
 - Fix Divisions Dropdown on Member Page throws widget overflow warning when out of parent widget.
+
+## [1.3.1] - 2026-12-12
+
+### Fixed
+
+#### UI/UX
+
+- Fix mismatched search bar hint text on the Event page.
+- Fix a color glitch when closing the Excel card options menu on the Excel page.
+- Fix a glitch in attendance mode card selection when opening the Attendance Mode menu page.
+- Fix text overflow in Navbar widgets and home page stats by automatically resizing the text.
+- Fix mismatched icon button colors in the toolbar when selecting text in text or form fields.
+- Fix mismatched open menu option states across card widgets, causing unopened cards to expand
+  unexpectedly when item order changes on the Member, Event, and Excel pages.
+
+#### Bluetooth & ESP32
+
+- Fix Bluetooth disconnection notifications not appearing while the user is inside the app.
+- Fix SIM card expiration notifications not appearing while the user is inside the app.
+
+#### Forms & Events
+
+- Fix duplicate event creation when rapidly tapping the "Create" button.
