@@ -4,6 +4,7 @@
 [![English](https://img.shields.io/badge/Language-English-blue?style=flat-square)](README_EN.md)
 [![Flutter](https://img.shields.io/badge/Flutter-Android-02569B?style=flat-square&logo=flutter)](https://flutter.dev/)
 [![License](https://img.shields.io/badge/License-GPLv3-green?style=flat-square)](LICENSE)
+[![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/itzatha/fostipresenceapp?utm_source=readme&utm_medium=badge)
 
 **FOSTIPresenceApp** is a **Flutter (Android)** mobile application designed for modern organization and event attendance management. It integrates directly with **ESP32** hardware via **Bluetooth Low Energy (BLE)**, supporting multimode attendance recording, member and event management, and automated event recaps.
 
@@ -61,6 +62,10 @@ This project is part of a *polyrepo* architecture consisting of three separate r
 * **Navigation:** Multi-branch Routing (`home`, `event`, `member`, `setting`)
 * **Storage:** `DatabaseManager (API)` & `PreferencesService (Local Storage)`
 * **Connectivity:** Bluetooth Low Energy (`BleService`) & Network Connectivity Utilities
+
+### Architecture Diagram
+
+[![Architecture diagram of itzatha/fostipresenceapp](https://gitdiagram.com/itzatha/fostipresenceapp/diagram.png)](https://gitdiagram.com/itzatha/fostipresenceapp?utm_source=readme&utm_medium=picture)
 
 ---
 

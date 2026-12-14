@@ -4,6 +4,7 @@
 [![English](https://img.shields.io/badge/Language-English-blue?style=flat-square)](README_EN.md)
 [![Flutter](https://img.shields.io/badge/Flutter-Android-02569B?style=flat-square&logo=flutter)](https://flutter.dev/)
 [![License](https://img.shields.io/badge/License-GPLv3-green?style=flat-square)](LICENSE)
+[![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/itzatha/fostipresenceapp?utm_source=readme&utm_medium=badge)
 
 **FOSTIPresenceApp** adalah aplikasi mobile berbasis **Flutter (Android)** untuk manajemen presensi organisasi dan acara secara modern. Aplikasi ini terintegrasi langsung dengan perangkat keras **ESP32** melalui **Bluetooth Low Energy (BLE)**, mendukung pencatatan multi-mode, pengelolaan data anggota dan acara, serta rekapitulasi kehadiran otomatis.
 
@@ -65,6 +66,10 @@ Proyek ini merupakan bagian dari arsitektur *polyrepo* yang terdiri dari tiga re
 * **Navigasi:** *Multi-branch Routing* (`home`, `event`, `member`, `setting`)
 * **Penyimpanan:** `DatabaseManager (API)` & `PreferencesService (Penyimpanan Lokal)`
 * **Konektivitas:** Bluetooth Low Energy (`BleService`) & Cek Konektivitas Jaringan
+
+### Diagram Arsitektur
+
+[![Architecture diagram of itzatha/fostipresenceapp](https://gitdiagram.com/itzatha/fostipresenceapp/diagram.png)](https://gitdiagram.com/itzatha/fostipresenceapp?utm_source=readme&utm_medium=picture)
 
 ---
 
